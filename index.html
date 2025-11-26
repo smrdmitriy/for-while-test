@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контрольная работа на циклы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #1a5f7a, #2c3e50);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ff9900;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            margin-top: 10px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .variant-selector {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 50px 0;
+        }
+        
+        .variant-btn {
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 0 #922b21, 0 8px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        .variant-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 0 #922b21, 0 12px 16px rgba(0, 0, 0, 0.5);
+        }
+        
+        .variant-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #922b21, 0 5px 8px rgba(0, 0, 0, 0.4);
+        }
+        
+        .variant-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #3498db;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 0 25px rgba(52, 152, 219, 0.4);
+        }
+        
+        .task {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed #aaa;
+        }
+        
+        .task:last-child {
+            border-bottom: none;
+        }
+        
+        .task-number {
+            display: inline-block;
+            background: #ff9900;
+            color: #000;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .task-text {
+            font-size: 2rem;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+        
+        .grading-system {
+            background: rgba(236, 240, 241, 0.95);
+            border: 3px solid #2ecc71;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .grading-title {
+            font-size: 1.8rem;
+            color: #2ecc71;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .grading-table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            font-size: 1.5rem;
+        }
+        
+        .grading-table td {
+            padding: 15px;
+            border: 2px solid #bdc3c7;
+        }
+        
+        .points {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        .grade {
+            font-weight: bold;
+            color: #2ecc71;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 25px;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            border-top: 2px solid #bdc3c7;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .gta-style {
+            background: linear-gradient(to right, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+        
+        .back-btn {
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 0 #1f618d, 0 6px 8px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 0 #1f618d, 0 8px 12px rgba(0, 0, 0, 0.4);
+        }
+        
+        .back-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #1f618d, 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Контрольная работа на циклы</h1>
+            <div class="subtitle">для учеников 10 класса "ОЦ "Южный город"</div>
+        </header>
+        
+        <div class="variant-selector" id="variantSelector">
+            <button class="variant-btn" onclick="showVariant(1)">Вариант 1</button>
+            <button class="variant-btn" onclick="showVariant(2)">Вариант 2</button>
+        </div>
+        
+        <div id="variant1" class="variant-content">
+            <h2 class="gta-style">Вариант 1</h2>
+            
+            <div class="task">
+                <div class="task-number">1</div>
+                <div class="task-text">Составить программу для вычисления произведения чисел: 2,4,6,..., 12.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">2</div>
+                <div class="task-text">Даны два целых числа A и B (при этом A ≤ B). Выведите все числа от A до B включительно.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">3</div>
+                <div class="task-text">Напишите программу, которая считает количество чётных цифр введённого числа.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">4</div>
+                <div class="task-text">Напишите программу, которая считает сумму цифр введённого числа.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">5</div>
+                <div class="task-text">Напишите программу, которая вводит с клавиатуры числа до тех пор, пока не будет введено число 0. В конце работы программы на экран выводится сумма и произведение введенных чисел, оканчивающихся на 4 (не считая 0).</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">6</div>
+                <div class="task-text">Найти в последовательности натуральных чисел определяет количество двузначных чисел, кратных 4. Программа получает на вход натуральные числа, количество введённых чисел неизвестно, последовательность чисел заканчивается числом 0 (0 - признак окончания ввода, не входит в последовательность). Программа должна вывести одно число: количество двузначных чисел, кратных 4.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">7</div>
+                <div class="task-text">Найти все варианты представления заданного натурального числа N в виде суммы квадратов двух натуральных чисел или сообщает о том, что это невозможно.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">8</div>
+                <div class="task-text">Перевести все четные числа в диапазоне от 100 до 1000 в семеричную систему счисления.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">9</div>
+                <div class="task-text">Вывести все числа в числа в диапазоне от [3661; 33625], у которых ровно два делителя.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">10</div>
+                <div class="task-text">Найти все числа в диапазоне от 1000 до 10000, у которых сумма цифр в пятеричной системе счисления является простым числом.</div>
+            </div>
+            
+            <button class="back-btn" onclick="showSelector()">Назад к выбору варианта</button>
+        </div>
+        
+        <div id="variant2" class="variant-content">
+            <h2 class="gta-style">Вариант 2</h2>
+            
+            <div class="task">
+                <div class="task-number">1</div>
+                <div class="task-text">Подсчитать сумму всех нечетных чисел от 101 до 301.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">2</div>
+                <div class="task-text">Даны два целых числа A и В. Выведите все числа от A до B включительно, в порядке возрастания, если A < B, или в порядке убывания в противном случае.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">3</div>
+                <div class="task-text">Напишите программу, которая считает количество нечётных цифр введённого числа.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">4</div>
+                <div class="task-text">Напишите программу, которая считает произведение цифр введённого числа.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">5</div>
+                <div class="task-text">Напишите программу, которая вводит с клавиатуры числа до тех пор, пока не будет введено число 0. В конце работы программы на экран выводится минимальное и максимальное из введенных чисел, оканчивающихся на 6 (не считая 0).</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">6</div>
+                <div class="task-text">Найти в последовательности натуральных чисел определяет количество трёхзначных чисел, кратных 7. Программа получает на вход натуральные числа, количество введённых чисел неизвестно, последовательность чисел заканчивается числом 0 (0 - признак окончания ввода, не входит в последовательность). Программа должна вывести одно число: количество трёхзначных чисел, кратных 7.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">7</div>
+                <div class="task-text">Найти все варианты представления заданного натурального числа N в виде суммы квадратов трёх натуральных чисел или сообщает о том, что это невозможно.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">8</div>
+                <div class="task-text">Перевести все нечетные числа в диапазоне от 100 до 1000 в тринадцатеричную систему счисления.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">9</div>
+                <div class="task-text">Вывести все числа в числа в диапазоне от [3661; 33625], у которых ровно три делителя.</div>
+            </div>
+            
+            <div class="task">
+                <div class="task-number">10</div>
+                <div class="task-text">Найти все числа в диапазоне от 1000 до 10000, у которых сумма цифр в пятеричной системе счисления является простым числом.</div>
+            </div>
+            
+            <button class="back-btn" onclick="showSelector()">Назад к выбору варианта</button>
+        </div>
+        
+        <div class="grading-system">
+            <div class="grading-title">Система оценивания</div>
+            <table class="grading-table">
+                <tr>
+                    <td class="points">9-10 баллов</td>
+                    <td class="grade">«5»</td>
+                </tr>
+                <tr>
+                    <td class="points">7-8 баллов</td>
+                    <td class="grade">«4»</td>
+                </tr>
+                <tr>
+                    <td class="points">4-6 баллов</td>
+                    <td class="grade">«3»</td>
+                </tr>
+                <tr>
+                    <td class="points">Менее 3 баллов</td>
+                    <td class="grade">«2»</td>
+                </tr>
+            </table>
+        </div>
+        
+        <footer>
+            &copy; ОЦ "Южный город" | Контрольная работа по теме «Программирование циклических алгоритмов»
+        </footer>
+    </div>
+
+    <script>
+        function showVariant(variantNumber) {
+            // Скрыть выбор варианта
+            document.getElementById('variantSelector').style.display = 'none';
+            
+            // Скрыть все варианты
+            document.getElementById('variant1').classList.remove('active');
+            document.getElementById('variant2').classList.remove('active');
+            
+            // Показать выбранный вариант
+            document.getElementById('variant' + variantNumber).classList.add('active');
+        }
+        
+        function showSelector() {
+            // Показать выбор варианта
+            document.getElementById('variantSelector').style.display = 'flex';
+            
+            // Скрыть все варианты
+            document.getElementById('variant1').classList.remove('active');
+            document.getElementById('variant2').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
